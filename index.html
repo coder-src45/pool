@@ -1,0 +1,2592 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rack &amp; Cue Club — Premium Billiards Lounge</title>
+    <meta
+      name="description"
+      content="Rack & Cue Club — a premium billiards lounge with 16 championship tables, craft bar, weekly tournaments and league nights. Walk in, rack up, stay for the night."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0b0f0d;
+        --bg-2: #0e1411;
+        --surface: #131a16;
+        --card: #171f1a;
+        --line: rgba(255, 255, 255, 0.08);
+        --felt: #1fa35c;
+        --felt-dark: #15804a;
+        --gold: #d4af37;
+        --gold-soft: #e8c86a;
+        --text: #e9f0ea;
+        --muted: #93a39a;
+        --danger: #c0392b;
+        --radius: 18px;
+        --shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+        --font-head: "Sora", system-ui, sans-serif;
+        --font-body: "Inter", system-ui, sans-serif;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: var(--font-body);
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      img {
+        max-width: 100%;
+        display: block;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      ul {
+        list-style: none;
+      }
+
+      .container {
+        width: min(1180px, 92%);
+        margin-inline: auto;
+      }
+
+      .section {
+        padding: 96px 0;
+        position: relative;
+      }
+      .section-alt {
+        background: var(--bg-2);
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 16px;
+      }
+      .eyebrow::before {
+        content: "";
+        width: 28px;
+        height: 2px;
+        background: var(--gold);
+      }
+
+      .section-head {
+        margin-bottom: 56px;
+        max-width: 640px;
+      }
+      .section-head.center {
+        margin-inline: auto;
+        text-align: center;
+      }
+      .section-head.center .eyebrow::before {
+        display: none;
+      }
+
+      h1,
+      h2,
+      h3 {
+        font-family: var(--font-head);
+        line-height: 1.15;
+      }
+
+      .section-title {
+        font-size: clamp(1.9rem, 4vw, 2.9rem);
+        font-weight: 800;
+      }
+      .section-sub {
+        color: var(--muted);
+        margin-top: 16px;
+        font-size: 1.05rem;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 15px 30px;
+        border-radius: 999px;
+        font-family: var(--font-head);
+        font-weight: 600;
+        font-size: 0.95rem;
+        cursor: pointer;
+        border: 1px solid transparent;
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease,
+          background 0.2s ease;
+      }
+      .btn:hover {
+        transform: translateY(-2px);
+      }
+      .btn-primary {
+        background: linear-gradient(
+          135deg,
+          var(--felt) 0%,
+          var(--felt-dark) 100%
+        );
+        color: #06241a;
+        box-shadow: 0 12px 32px rgba(31, 163, 92, 0.35);
+      }
+      .btn-primary:hover {
+        box-shadow: 0 16px 40px rgba(31, 163, 92, 0.5);
+      }
+      .btn-outline {
+        border-color: var(--line);
+        color: var(--text);
+        background: transparent;
+      }
+      .btn-outline:hover {
+        border-color: var(--gold);
+        color: var(--gold);
+      }
+      .btn-gold {
+        background: linear-gradient(135deg, var(--gold-soft), var(--gold));
+        color: #241c03;
+        box-shadow: 0 12px 32px rgba(212, 175, 55, 0.3);
+      }
+
+      /* ---------- Navbar ---------- */
+      .nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        transition:
+          background 0.3s ease,
+          box-shadow 0.3s ease,
+          padding 0.3s ease;
+        padding: 22px 0;
+      }
+      .nav.scrolled {
+        background: rgba(11, 15, 13, 0.88);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        padding: 12px 0;
+        box-shadow: 0 1px 0 var(--line);
+      }
+      .nav-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-family: var(--font-head);
+        font-weight: 800;
+        font-size: 1.25rem;
+        letter-spacing: -0.02em;
+      }
+      .brand-mark {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 30% 30%, #fff, #0c0c0c 60%);
+        display: grid;
+        place-items: center;
+        position: relative;
+        box-shadow:
+          inset 0 0 0 3px rgba(255, 255, 255, 0.15),
+          0 6px 18px rgba(0, 0, 0, 0.5);
+      }
+      .brand-mark::after {
+        content: "";
+        width: 15px;
+        height: 15px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 35% 35%, #ff6b5e, #7a150c 70%);
+        position: absolute;
+      }
+      .brand .gold {
+        color: var(--gold);
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 34px;
+      }
+      .nav-links a {
+        font-size: 0.92rem;
+        font-weight: 500;
+        color: var(--muted);
+        position: relative;
+        transition: color 0.2s ease;
+      }
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -6px;
+        width: 0;
+        height: 2px;
+        background: var(--gold);
+        transition: width 0.25s ease;
+      }
+      .nav-links a:hover,
+      .nav-links a.active {
+        color: var(--text);
+      }
+      .nav-links a:hover::after,
+      .nav-links a.active::after {
+        width: 100%;
+      }
+
+      .nav-cta {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+      }
+      .nav-cta .btn {
+        padding: 11px 24px;
+        font-size: 0.88rem;
+      }
+
+      .hamburger {
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 6px;
+        z-index: 101;
+      }
+      .hamburger span {
+        width: 26px;
+        height: 2px;
+        background: var(--text);
+        border-radius: 2px;
+        transition:
+          transform 0.3s ease,
+          opacity 0.3s ease;
+      }
+      .hamburger.open span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+      }
+      .hamburger.open span:nth-child(2) {
+        opacity: 0;
+      }
+      .hamburger.open span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+      }
+
+      .mobile-menu {
+        position: fixed;
+        inset: 0;
+        background: rgba(11, 15, 13, 0.98);
+        backdrop-filter: blur(10px);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 28px;
+        z-index: 99;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s ease;
+      }
+      .mobile-menu.open {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      .mobile-menu a {
+        font-family: var(--font-head);
+        font-size: 1.6rem;
+        font-weight: 700;
+        color: var(--text);
+      }
+      .mobile-menu a:hover {
+        color: var(--gold);
+      }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        position: relative;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        padding: 160px 0 120px;
+        overflow: hidden;
+        background:
+          radial-gradient(
+            1200px 600px at 80% -10%,
+            rgba(31, 163, 92, 0.18),
+            transparent 60%
+          ),
+          radial-gradient(
+            900px 500px at 0% 100%,
+            rgba(212, 175, 55, 0.1),
+            transparent 55%
+          ),
+          linear-gradient(180deg, #0a0e0c 0%, var(--bg) 100%);
+      }
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(
+          rgba(255, 255, 255, 0.045) 1px,
+          transparent 1px
+        );
+        background-size: 28px 28px;
+        mask-image: radial-gradient(
+          ellipse at 50% 40%,
+          black 30%,
+          transparent 75%
+        );
+        -webkit-mask-image: radial-gradient(
+          ellipse at 50% 40%,
+          black 30%,
+          transparent 75%
+        );
+      }
+      .hero-inner {
+        position: relative;
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 60px;
+        align-items: center;
+      }
+      .hero-copy .eyebrow {
+        font-size: 0.85rem;
+      }
+      .hero h1 {
+        font-size: clamp(2.6rem, 6vw, 4.4rem);
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        margin: 8px 0 24px;
+      }
+      .hero h1 .accent {
+        color: transparent;
+        background: linear-gradient(135deg, var(--gold-soft), var(--gold));
+        -webkit-background-clip: text;
+        background-clip: text;
+      }
+      .hero p {
+        color: var(--muted);
+        font-size: 1.12rem;
+        max-width: 520px;
+        margin-bottom: 36px;
+      }
+      .hero-actions {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      .hero-meta {
+        display: flex;
+        gap: 36px;
+        margin-top: 56px;
+        flex-wrap: wrap;
+      }
+      .hero-meta .stat b {
+        display: block;
+        font-family: var(--font-head);
+        font-size: 1.7rem;
+        font-weight: 800;
+        color: var(--text);
+      }
+      .hero-meta .stat span {
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+
+      /* Table illustration */
+      .hero-visual {
+        position: relative;
+      }
+      .table-wrap {
+        position: relative;
+        width: 100%;
+        max-width: 520px;
+        margin-inline: auto;
+        perspective: 1200px;
+      }
+      .table-felt {
+        aspect-ratio: 8 / 5;
+        background:
+          radial-gradient(
+            circle at 20% 30%,
+            rgba(255, 255, 255, 0.12),
+            transparent 45%
+          ),
+          linear-gradient(135deg, #17ad62 0%, #138a4d 55%, #0f6e3d 100%);
+        border-radius: 26px;
+        box-shadow:
+          var(--shadow),
+          inset 0 0 0 14px #241a0c,
+          inset 0 0 0 18px #3a2c16;
+        transform: rotateX(6deg);
+        position: relative;
+      }
+      .table-felt::before,
+      .table-felt::after {
+        content: "";
+        position: absolute;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(0, 0, 0, 0.35),
+          transparent
+        );
+        height: 2px;
+        width: 84%;
+        left: 8%;
+        top: 33%;
+      }
+      .table-felt::after {
+        top: auto;
+        bottom: 33%;
+      }
+      .table-spot {
+        position: absolute;
+        inset: 0;
+        margin: auto;
+        width: 2px;
+        height: 2px;
+        background: rgba(0, 0, 0, 0.35);
+        border-radius: 50%;
+      }
+      .table-pocket {
+        position: absolute;
+        width: 34px;
+        height: 34px;
+        background: radial-gradient(circle at 35% 30%, #4a4a4a, #0a0a0a 70%);
+        border-radius: 50%;
+        box-shadow:
+          inset 0 -4px 8px rgba(0, 0, 0, 0.6),
+          0 3px 6px rgba(0, 0, 0, 0.5);
+      }
+      .pocket-corner {
+        width: 42px;
+        height: 42px;
+      }
+      .table-pocket.tl {
+        top: -8px;
+        left: -8px;
+      }
+      .table-pocket.tr {
+        top: -8px;
+        right: -8px;
+      }
+      .table-pocket.bl {
+        bottom: -8px;
+        left: -8px;
+      }
+      .table-pocket.br {
+        bottom: -8px;
+        right: -8px;
+      }
+      .table-pocket.tc {
+        top: -20px;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+      .table-pocket.bc {
+        bottom: -20px;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+
+      .ball {
+        position: absolute;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        box-shadow:
+          inset -8px -8px 14px rgba(0, 0, 0, 0.5),
+          inset 4px 4px 10px rgba(255, 255, 255, 0.55),
+          0 8px 22px rgba(0, 0, 0, 0.6);
+        animation: float 6s ease-in-out infinite;
+      }
+      .ball .num {
+        position: absolute;
+        inset: 0;
+        margin: auto;
+        width: 18px;
+        height: 18px;
+        background: #f7f7f7;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-family: var(--font-head);
+        font-weight: 800;
+        font-size: 0.6rem;
+        color: #111;
+        box-shadow: inset 0 -2px 4px rgba(0, 0, 0, 0.25);
+      }
+      .ball-8 {
+        width: 56px;
+        height: 56px;
+        right: -14px;
+        top: -26px;
+        z-index: 2;
+        background: radial-gradient(circle at 32% 30%, #3a3a3a, #0a0a0a 70%);
+      }
+      .ball-8 .num {
+        background: #f7f7f7;
+      }
+      .ball-1 {
+        background: radial-gradient(circle at 32% 30%, #f7c948, #d49a1f 75%);
+        bottom: -20px;
+        left: 8%;
+        animation-delay: -1.5s;
+      }
+      .ball-2 {
+        background: radial-gradient(circle at 32% 30%, #4fa3ff, #1e5fd6 75%);
+        right: 12%;
+        bottom: 4%;
+        animation-delay: -3s;
+      }
+      .ball-9 {
+        background: radial-gradient(circle at 32% 30%, #ffd76b, #c7961a 78%);
+        left: 4%;
+        top: -10%;
+        animation-delay: -4.5s;
+      }
+      .ball-9 .num,
+      .ball-1 .num {
+        background: #fff;
+      }
+
+      .cue {
+        position: absolute;
+        top: -30px;
+        right: -70px;
+        width: 300px;
+        height: 14px;
+        border-radius: 7px;
+        transform: rotate(-38deg);
+        background: linear-gradient(
+          90deg,
+          #3a2412 0%,
+          #6b4a24 18%,
+          #b07b3e 30%,
+          #d9a45e 42%,
+          #f0c889 48%,
+          #f0c889 70%,
+          #8b5a24 82%,
+          #3a2412 100%
+        );
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+      }
+      .cue::before {
+        content: "";
+        position: absolute;
+        left: 46%;
+        top: -3px;
+        width: 18px;
+        height: 20px;
+        background: linear-gradient(160deg, #8fc8ff, #3d78c9);
+        border-radius: 4px;
+        transform: skew(-12deg);
+        box-shadow: inset 0 -3px 5px rgba(0, 0, 0, 0.3);
+      }
+      .cue::after {
+        content: "";
+        position: absolute;
+        right: -7px;
+        top: 3px;
+        width: 14px;
+        height: 8px;
+        background: radial-gradient(circle at 50% 30%, #ffffff, #d9d9d9 70%);
+        border-radius: 6px;
+        box-shadow: inset 0 -2px 3px rgba(0, 0, 0, 0.25);
+      }
+
+      .glow-ring {
+        position: absolute;
+        inset: -40px;
+        border: 1px dashed rgba(212, 175, 55, 0.25);
+        border-radius: 50%;
+        animation: spin 40s linear infinite;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-16px);
+        }
+      }
+
+      /* Scroll hint */
+      .scroll-hint {
+        position: absolute;
+        bottom: 34px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        color: var(--muted);
+        font-size: 0.75rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+      }
+      .scroll-hint .mouse {
+        width: 22px;
+        height: 36px;
+        border: 2px solid var(--muted);
+        border-radius: 12px;
+        position: relative;
+      }
+      .scroll-hint .mouse::after {
+        content: "";
+        position: absolute;
+        top: 7px;
+        left: 50%;
+        width: 3px;
+        height: 7px;
+        background: var(--gold);
+        border-radius: 2px;
+        transform: translateX(-50%);
+        animation: wheel 1.6s ease infinite;
+      }
+      @keyframes wheel {
+        0% {
+          opacity: 1;
+          top: 7px;
+        }
+        100% {
+          opacity: 0;
+          top: 18px;
+        }
+      }
+
+      /* ---------- Marquee ---------- */
+      .marquee {
+        border-block: 1px solid var(--line);
+        background: var(--bg-2);
+        padding: 22px 0;
+        overflow: hidden;
+        white-space: nowrap;
+        position: relative;
+      }
+      .marquee-track {
+        display: inline-block;
+        animation: marquee 30s linear infinite;
+      }
+      .marquee-track span {
+        font-family: var(--font-head);
+        font-weight: 700;
+        font-size: 1.05rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-right: 60px;
+      }
+      .marquee-track .dot {
+        color: var(--gold);
+      }
+      @keyframes marquee {
+        from {
+          transform: translateX(0);
+        }
+        to {
+          transform: translateX(-50%);
+        }
+      }
+
+      /* ---------- About ---------- */
+      .about-grid {
+        display: grid;
+        grid-template-columns: 0.9fr 1.1fr;
+        gap: 64px;
+        align-items: center;
+      }
+      .about-visual {
+        position: relative;
+        border-radius: var(--radius);
+        overflow: hidden;
+        aspect-ratio: 4 / 5;
+        background: linear-gradient(160deg, #14211a, #0d130f);
+        display: grid;
+        place-items: center;
+      }
+      .about-visual .about-img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .about-visual .badge {
+        position: absolute;
+        bottom: 22px;
+        left: 22px;
+        z-index: 1;
+        background: rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(8px);
+        border: 1px solid var(--line);
+        padding: 12px 18px;
+        border-radius: 12px;
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+      .about-visual .badge b {
+        display: block;
+        color: var(--gold);
+        font-family: var(--font-head);
+        font-size: 1rem;
+      }
+      .about-body h2 {
+        margin-bottom: 20px;
+      }
+      .about-body > p {
+        color: var(--muted);
+        margin-bottom: 14px;
+      }
+      .feature-list {
+        margin: 28px 0 32px;
+        display: grid;
+        gap: 14px;
+      }
+      .feature-list li {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: var(--text);
+        font-weight: 500;
+      }
+      .feature-list .check {
+        flex: none;
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: rgba(31, 163, 92, 0.15);
+        border: 1px solid rgba(31, 163, 92, 0.5);
+        display: grid;
+        place-items: center;
+        color: var(--felt);
+        font-size: 0.8rem;
+        font-weight: 700;
+      }
+
+      /* ---------- Stats band ---------- */
+      .stats-band {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 28px;
+        padding: 56px 0;
+        border-block: 1px solid var(--line);
+        background: var(--bg-2);
+      }
+      .stat-item {
+        text-align: center;
+      }
+      .stat-item b {
+        font-family: var(--font-head);
+        font-size: clamp(2rem, 4vw, 2.8rem);
+        font-weight: 800;
+        color: var(--gold);
+        display: block;
+      }
+      .stat-item span {
+        color: var(--muted);
+        font-size: 0.9rem;
+        letter-spacing: 0.04em;
+      }
+
+      /* ---------- Tables ---------- */
+      .tables-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 26px;
+      }
+      .table-card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        overflow: hidden;
+        transition:
+          transform 0.3s ease,
+          border-color 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .table-card:hover {
+        transform: translateY(-8px);
+        border-color: rgba(31, 163, 92, 0.5);
+        box-shadow: var(--shadow);
+      }
+      .table-card .thumb {
+        height: 190px;
+        position: relative;
+        display: grid;
+        place-items: center;
+      }
+      .table-card:nth-child(1) .thumb {
+        background: linear-gradient(160deg, #1c2b23, #0f1713);
+      }
+      .table-card:nth-child(2) .thumb {
+        background: linear-gradient(160deg, #2b2415, #161108);
+      }
+      .table-card:nth-child(3) .thumb {
+        background: linear-gradient(160deg, #201c2e, #100e18);
+      }
+      .table-card .thumb .thumb-img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .table-card .thumb .tag {
+        position: absolute;
+        top: 14px;
+        left: 14px;
+        z-index: 1;
+        background: rgba(0, 0, 0, 0.55);
+        border: 1px solid var(--line);
+        padding: 6px 12px;
+        border-radius: 999px;
+        font-size: 0.7rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        color: var(--gold);
+      }
+      .table-card .body {
+        padding: 24px;
+      }
+      .table-card .body h3 {
+        font-size: 1.2rem;
+        margin-bottom: 8px;
+      }
+      .table-card .body p {
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+      .table-card .meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 18px;
+        padding-top: 18px;
+        border-top: 1px solid var(--line);
+      }
+      .table-card .meta .rate {
+        font-family: var(--font-head);
+        font-weight: 700;
+        color: var(--felt);
+      }
+      .table-card .meta .book {
+        color: var(--muted);
+        font-size: 0.85rem;
+        font-weight: 600;
+      }
+      .table-card .meta .book:hover {
+        color: var(--gold);
+      }
+
+      /* ---------- Amenities ---------- */
+      .amenities-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 22px;
+      }
+      .amenity {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 30px 26px;
+        transition:
+          transform 0.3s ease,
+          border-color 0.3s ease;
+      }
+      .amenity:hover {
+        transform: translateY(-6px);
+        border-color: rgba(212, 175, 55, 0.4);
+      }
+      .amenity .icon {
+        width: 54px;
+        height: 54px;
+        border-radius: 14px;
+        display: grid;
+        place-items: center;
+        margin-bottom: 20px;
+        background: rgba(31, 163, 92, 0.12);
+        border: 1px solid rgba(31, 163, 92, 0.35);
+        color: var(--felt);
+      }
+      .amenity h3 {
+        font-size: 1.05rem;
+        margin-bottom: 8px;
+      }
+      .amenity p {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      /* ---------- Events ---------- */
+      .events-wrap {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 26px;
+      }
+      .event-card {
+        display: flex;
+        gap: 22px;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 24px;
+        transition:
+          transform 0.3s ease,
+          border-color 0.3s ease;
+      }
+      .event-card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(212, 175, 55, 0.4);
+      }
+      .event-card .date {
+        flex: none;
+        width: 74px;
+        aspect-ratio: 1;
+        border-radius: 14px;
+        background: linear-gradient(
+          160deg,
+          rgba(31, 163, 92, 0.2),
+          rgba(31, 163, 92, 0.05)
+        );
+        border: 1px solid rgba(31, 163, 92, 0.4);
+        display: grid;
+        place-items: center;
+        text-align: center;
+      }
+      .event-card .date b {
+        font-family: var(--font-head);
+        font-size: 1.5rem;
+        color: var(--felt);
+        display: block;
+        line-height: 1;
+      }
+      .event-card .date span {
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--muted);
+      }
+      .event-card .info h3 {
+        font-size: 1.12rem;
+        margin-bottom: 6px;
+      }
+      .event-card .info p {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+      .event-card .info .chip {
+        display: inline-block;
+        margin-top: 12px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--gold);
+        background: rgba(212, 175, 55, 0.12);
+        border: 1px solid rgba(212, 175, 55, 0.3);
+        padding: 4px 12px;
+        border-radius: 999px;
+      }
+
+      /* ---------- Pricing ---------- */
+      .pricing-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 26px;
+        align-items: stretch;
+      }
+      .plan {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 38px 32px;
+        display: flex;
+        flex-direction: column;
+        transition: transform 0.3s ease;
+      }
+      .plan:hover {
+        transform: translateY(-6px);
+      }
+      .plan.featured {
+        border-color: var(--gold);
+        background: linear-gradient(
+          180deg,
+          rgba(212, 175, 55, 0.08),
+          var(--card) 40%
+        );
+        position: relative;
+      }
+      .plan.featured::before {
+        content: "MOST POPULAR";
+        position: absolute;
+        top: -13px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: linear-gradient(135deg, var(--gold-soft), var(--gold));
+        color: #241c03;
+        font-family: var(--font-head);
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        padding: 5px 16px;
+        border-radius: 999px;
+        white-space: nowrap;
+      }
+      .plan .plan-name {
+        font-family: var(--font-head);
+        font-weight: 600;
+        color: var(--muted);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        font-size: 0.85rem;
+      }
+      .plan .price {
+        margin: 18px 0 4px;
+        font-family: var(--font-head);
+        font-weight: 800;
+        font-size: 2.8rem;
+        line-height: 1;
+      }
+      .plan .price small {
+        font-size: 1rem;
+        color: var(--muted);
+        font-weight: 600;
+      }
+      .plan .plan-desc {
+        color: var(--muted);
+        font-size: 0.92rem;
+        margin-bottom: 26px;
+      }
+      .plan ul {
+        display: grid;
+        gap: 12px;
+        margin-bottom: 32px;
+      }
+      .plan ul li {
+        display: flex;
+        gap: 10px;
+        font-size: 0.92rem;
+        color: var(--text);
+      }
+      .plan ul li::before {
+        content: "✓";
+        color: var(--felt);
+        font-weight: 700;
+      }
+      .plan .btn {
+        margin-top: auto;
+        justify-content: center;
+      }
+
+      /* ---------- Gallery ---------- */
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        grid-auto-rows: 200px;
+        gap: 16px;
+      }
+      .g-item {
+        border-radius: 14px;
+        overflow: hidden;
+        position: relative;
+        cursor: pointer;
+      }
+      .g-item:nth-child(1) {
+        grid-column: span 2;
+        grid-row: span 2;
+        background: linear-gradient(160deg, #14211a, #0a0f0c);
+      }
+      .g-item:nth-child(2) {
+        background: linear-gradient(160deg, #241d0f, #120d05);
+      }
+      .g-item:nth-child(3) {
+        background: linear-gradient(160deg, #1a1524, #0d0a13);
+      }
+      .g-item:nth-child(4) {
+        background: linear-gradient(160deg, #12281d, #081410);
+      }
+      .g-item:nth-child(5) {
+        background: linear-gradient(160deg, #2b1c10, #150d05);
+      }
+      .g-item:nth-child(6) {
+        grid-column: span 2;
+        background: linear-gradient(160deg, #151b29, #0b0e15);
+      }
+      .g-item img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+      }
+      .g-item:hover img {
+        transform: scale(1.06);
+      }
+      .g-item .g-label {
+        position: absolute;
+        left: 14px;
+        bottom: 12px;
+        z-index: 1;
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        color: var(--text);
+        background: rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(6px);
+        padding: 6px 12px;
+        border-radius: 8px;
+        opacity: 0;
+        transform: translateY(6px);
+        transition:
+          opacity 0.3s ease,
+          transform 0.3s ease;
+      }
+      .g-item:hover .g-label {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* ---------- Testimonials ---------- */
+      .quotes-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 26px;
+      }
+      .quote {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 30px;
+        position: relative;
+      }
+      .quote .stars {
+        color: var(--gold);
+        letter-spacing: 3px;
+        margin-bottom: 16px;
+        font-size: 0.9rem;
+      }
+      .quote p {
+        color: var(--muted);
+        font-size: 0.98rem;
+        margin-bottom: 22px;
+        font-style: italic;
+      }
+      .quote .who {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .quote .who .avatar {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-family: var(--font-head);
+        font-weight: 700;
+        font-size: 0.95rem;
+        color: #0b0f0d;
+      }
+      .quote:nth-child(1) .avatar {
+        background: linear-gradient(135deg, var(--gold-soft), var(--gold));
+      }
+      .quote:nth-child(2) .avatar {
+        background: linear-gradient(135deg, #58d88a, #1fa35c);
+      }
+      .quote:nth-child(3) .avatar {
+        background: linear-gradient(135deg, #8fc8ff, #3d78c9);
+      }
+      .quote .who b {
+        display: block;
+        font-family: var(--font-head);
+        font-size: 0.95rem;
+      }
+      .quote .who span {
+        color: var(--muted);
+        font-size: 0.82rem;
+      }
+
+      /* ---------- CTA band ---------- */
+      .cta-band {
+        position: relative;
+        border-radius: 28px;
+        overflow: hidden;
+        padding: 72px 56px;
+        text-align: center;
+        background:
+          radial-gradient(
+            600px 300px at 50% 0%,
+            rgba(31, 163, 92, 0.35),
+            transparent 70%
+          ),
+          linear-gradient(160deg, #15221a, #0c120e);
+        border: 1px solid var(--line);
+      }
+      .cta-band h2 {
+        font-size: clamp(1.8rem, 4vw, 2.6rem);
+        margin-bottom: 14px;
+      }
+      .cta-band p {
+        color: var(--muted);
+        max-width: 540px;
+        margin: 0 auto 32px;
+      }
+      .cta-band .hero-actions {
+        justify-content: center;
+      }
+
+      /* ---------- Contact ---------- */
+      .contact-grid {
+        display: grid;
+        grid-template-columns: 1fr 1.2fr;
+        gap: 56px;
+        align-items: start;
+      }
+      .contact-info {
+        display: grid;
+        gap: 26px;
+      }
+      .c-block {
+        display: flex;
+        gap: 18px;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 20px 22px;
+      }
+      .c-block .icon {
+        flex: none;
+        width: 46px;
+        height: 46px;
+        border-radius: 12px;
+        background: rgba(31, 163, 92, 0.12);
+        border: 1px solid rgba(31, 163, 92, 0.35);
+        color: var(--felt);
+        display: grid;
+        place-items: center;
+        font-size: 1.15rem;
+      }
+      .c-block h3 {
+        font-size: 1rem;
+        margin-bottom: 4px;
+      }
+      .c-block p,
+      .c-block a {
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+      .c-block a:hover {
+        color: var(--gold);
+      }
+      .hours {
+        display: grid;
+        gap: 8px;
+      }
+      .hours .row {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.9rem;
+        color: var(--muted);
+        border-bottom: 1px dashed var(--line);
+        padding-bottom: 8px;
+      }
+      .hours .row b {
+        color: var(--text);
+        font-weight: 600;
+      }
+      .hours .row.today b {
+        color: var(--gold);
+      }
+
+      .contact-form {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 36px;
+      }
+      .contact-form h3 {
+        font-size: 1.35rem;
+        margin-bottom: 6px;
+      }
+      .contact-form > p {
+        color: var(--muted);
+        font-size: 0.92rem;
+        margin-bottom: 26px;
+      }
+      .field {
+        margin-bottom: 18px;
+      }
+      .field label {
+        display: block;
+        font-size: 0.85rem;
+        font-weight: 600;
+        margin-bottom: 8px;
+        color: var(--text);
+      }
+      .field input,
+      .field select,
+      .field textarea {
+        width: 100%;
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 14px 16px;
+        color: var(--text);
+        font-family: var(--font-body);
+        font-size: 0.95rem;
+        transition:
+          border-color 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+      .field input:focus,
+      .field select:focus,
+      .field textarea:focus {
+        outline: none;
+        border-color: var(--felt);
+        box-shadow: 0 0 0 3px rgba(31, 163, 92, 0.15);
+      }
+      .field textarea {
+        resize: vertical;
+        min-height: 120px;
+      }
+      .field select option {
+        background: var(--surface);
+      }
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      .form-note {
+        font-size: 0.78rem;
+        color: var(--muted);
+        margin-top: 12px;
+      }
+
+      /* ---------- Footer ---------- */
+      .footer {
+        background: #080b09;
+        border-top: 1px solid var(--line);
+        padding: 64px 0 30px;
+        margin-top: 96px;
+      }
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+        gap: 40px;
+        padding-bottom: 48px;
+      }
+      .footer .brand {
+        margin-bottom: 16px;
+      }
+      .footer-col p {
+        color: var(--muted);
+        font-size: 0.92rem;
+        margin-bottom: 20px;
+        max-width: 300px;
+      }
+      .footer-col h4 {
+        font-family: var(--font-head);
+        font-size: 0.95rem;
+        margin-bottom: 18px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+      .footer-col ul {
+        display: grid;
+        gap: 10px;
+      }
+      .footer-col ul a {
+        color: var(--muted);
+        font-size: 0.92rem;
+        transition: color 0.2s ease;
+      }
+      .footer-col ul a:hover {
+        color: var(--gold);
+      }
+      .socials {
+        display: flex;
+        gap: 12px;
+      }
+      .socials a {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: 1px solid var(--line);
+        display: grid;
+        place-items: center;
+        color: var(--muted);
+        transition:
+          color 0.2s ease,
+          border-color 0.2s ease,
+          transform 0.2s ease;
+      }
+      .socials a:hover {
+        color: var(--gold);
+        border-color: var(--gold);
+        transform: translateY(-3px);
+      }
+      .footer-bottom {
+        border-top: 1px solid var(--line);
+        padding-top: 26px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+        color: var(--muted);
+        font-size: 0.85rem;
+      }
+      .footer-bottom a {
+        color: var(--muted);
+      }
+      .footer-bottom a:hover {
+        color: var(--gold);
+      }
+
+      /* ---------- Back to top ---------- */
+      .to-top {
+        position: fixed;
+        right: 26px;
+        bottom: 26px;
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: var(--card);
+        border: 1px solid var(--line);
+        color: var(--gold);
+        display: grid;
+        place-items: center;
+        cursor: pointer;
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(12px);
+        transition:
+          opacity 0.3s ease,
+          transform 0.3s ease;
+        z-index: 90;
+        font-size: 1.1rem;
+      }
+      .to-top.show {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
+      }
+      .to-top:hover {
+        border-color: var(--gold);
+      }
+
+      /* ---------- Reveal ---------- */
+      .reveal {
+        opacity: 0;
+        transform: translateY(34px);
+        transition:
+          opacity 0.7s ease,
+          transform 0.7s ease;
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .reveal-delay-1 {
+        transition-delay: 0.1s;
+      }
+      .reveal-delay-2 {
+        transition-delay: 0.2s;
+      }
+      .reveal-delay-3 {
+        transition-delay: 0.3s;
+      }
+
+      /* ---------- Responsive ---------- */
+      @media (max-width: 1024px) {
+        .hero-inner {
+          grid-template-columns: 1fr;
+          gap: 80px;
+        }
+        .hero-visual {
+          order: -1;
+        }
+        .hero p {
+          max-width: none;
+        }
+        .tables-grid,
+        .pricing-grid,
+        .quotes-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .amenities-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .about-grid {
+          grid-template-columns: 1fr;
+          gap: 40px;
+        }
+        .events-wrap {
+          grid-template-columns: 1fr;
+        }
+        .contact-grid {
+          grid-template-columns: 1fr;
+        }
+        .gallery {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .footer-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      @media (max-width: 768px) {
+        .section {
+          padding: 72px 0;
+        }
+        .nav-links {
+          display: none;
+        }
+        .nav-cta .btn {
+          display: none;
+        }
+        .hamburger {
+          display: flex;
+        }
+        .stats-band {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .cue {
+          display: none;
+        }
+        .hero-meta {
+          gap: 22px;
+        }
+        .cta-band {
+          padding: 56px 28px;
+        }
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+        .table-pocket {
+          width: 26px;
+          height: 26px;
+        }
+        .pocket-corner {
+          width: 32px;
+          height: 32px;
+        }
+        .ball {
+          width: 34px;
+          height: 34px;
+        }
+        .ball-8 {
+          width: 44px;
+          height: 44px;
+        }
+        .ball .num {
+          width: 14px;
+          height: 14px;
+          font-size: 0.5rem;
+        }
+      }
+      @media (max-width: 560px) {
+        .tables-grid,
+        .pricing-grid,
+        .quotes-grid,
+        .amenities-grid {
+          grid-template-columns: 1fr;
+        }
+        .gallery {
+          grid-template-columns: 1fr 1fr;
+          grid-auto-rows: 140px;
+        }
+        .g-item:nth-child(1) {
+          grid-column: span 2;
+        }
+        .g-item:nth-child(6) {
+          grid-column: span 2;
+        }
+        .footer-grid {
+          grid-template-columns: 1fr;
+        }
+        .event-card {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ======= Navbar ======= -->
+    <header class="nav" id="nav">
+      <div class="container nav-inner">
+        <a href="#home" class="brand" aria-label="Rack &amp; Cue Club home">
+          <span class="brand-mark"></span>
+          Rack &amp; <span class="gold">Cue</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#home" class="active">Home</a>
+          <a href="#about">About</a>
+          <a href="#tables">Tables</a>
+          <a href="#events">Events</a>
+          <a href="#membership">Membership</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <div class="nav-cta">
+          <a href="#contact" class="btn btn-primary">Book a Table</a>
+        </div>
+        <button
+          class="hamburger"
+          id="hamburger"
+          aria-label="Toggle menu"
+          aria-expanded="false"
+        >
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ======= Mobile menu ======= -->
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#tables">Tables</a>
+      <a href="#events">Events</a>
+      <a href="#membership">Membership</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <!-- ======= Hero ======= -->
+    <section class="hero" id="home">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <span class="eyebrow">Premium Billiards Lounge — Est. 2009</span>
+          <h1>
+            Rack up. <br />Shoot your shot.
+            <span class="accent">Stay for the night.</span>
+          </h1>
+          <p>
+            Sixteen championship-grade tables, a craft cocktail bar, and a
+            clubhouse that hums from noon until the last ball drops. Whether
+            you're chasing a break-and-run or just the perfect night out — this
+            is your table.
+          </p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-primary">Book a Table</a>
+            <a href="#tables" class="btn btn-outline">Explore the Club</a>
+          </div>
+          <div class="hero-meta">
+            <div class="stat"><b>16</b><span>Championship tables</span></div>
+            <div class="stat"><b>40+</b><span>Weekly tournaments</span></div>
+            <div class="stat"><b>4.9★</b><span>2,300+ reviews</span></div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="table-wrap">
+            <div class="glow-ring"></div>
+            <div class="cue"></div>
+            <div class="table-felt">
+              <span class="table-spot"></span>
+              <span class="table-pocket pocket-corner tl"></span>
+              <span class="table-pocket pocket-corner tr"></span>
+              <span class="table-pocket pocket-corner bl"></span>
+              <span class="table-pocket pocket-corner br"></span>
+              <span class="table-pocket tc"></span>
+              <span class="table-pocket bc"></span>
+            </div>
+            <span class="ball ball-8"><span class="num">8</span></span>
+            <span class="ball ball-1"><span class="num">1</span></span>
+            <span class="ball ball-2"><span class="num">2</span></span>
+            <span class="ball ball-9"><span class="num">9</span></span>
+          </div>
+        </div>
+      </div>
+      <div class="scroll-hint" aria-hidden="true">
+        <span>Scroll</span>
+        <span class="mouse"></span>
+      </div>
+    </section>
+
+    <!-- ======= Marquee ======= -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Open 7 Days a Week <span class="dot">•</span></span>
+        <span>16 Championship Tables <span class="dot">•</span></span>
+        <span>Weekly Tournaments <span class="dot">•</span></span>
+        <span>League Nights <span class="dot">•</span></span>
+        <span>Late-Night Kitchen <span class="dot">•</span></span>
+        <span>Open 7 Days a Week <span class="dot">•</span></span>
+        <span>16 Championship Tables <span class="dot">•</span></span>
+        <span>Weekly Tournaments <span class="dot">•</span></span>
+        <span>League Nights <span class="dot">•</span></span>
+        <span>Late-Night Kitchen <span class="dot">•</span></span>
+      </div>
+    </div>
+
+    <!-- ======= About ======= -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-visual reveal">
+            <img
+              class="about-img"
+              src="img/about.svg"
+              alt="The Rack &amp; Cue playing room, lit by a warm lounge lamp"
+            />
+            <div class="badge">
+              <b>Since 2009</b>15+ years of shots &amp; stories
+            </div>
+          </div>
+          <div class="about-body">
+            <span class="eyebrow">About the Club</span>
+            <h2 class="section-title">
+              Where serious shooters and casual players both feel at home
+            </h2>
+            <p>
+              Rack &amp; Cue isn't your typical pool hall. It's a clubhouse —
+              warmed by low light, good whiskey and the clack of a perfect
+              break. Our Brunswick and Diamond tables are leveled and re-clothed
+              every quarter, and our house cues are tipped, balanced and
+              waiting.
+            </p>
+            <p>
+              Bring your own cue or borrow one of ours. Bring your A-game or
+              just your friends. Either way, the felt's clean and the company's
+              better.
+            </p>
+            <ul class="feature-list">
+              <li>
+                <span class="check">✓</span> Tournament-grade Diamond &amp;
+                Brunswick tables
+              </li>
+              <li>
+                <span class="check">✓</span> Free house cues, chalk &amp; table
+                service
+              </li>
+              <li>
+                <span class="check">✓</span> Certified instructors &amp;
+                beginner lessons
+              </li>
+              <li>
+                <span class="check">✓</span> 21+ lounge with craft cocktails
+                &amp; kitchen
+              </li>
+            </ul>
+            <a href="#contact" class="btn btn-primary">Visit Us Tonight</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= Stats band ======= -->
+    <div class="container">
+      <div class="stats-band">
+        <div class="stat-item reveal">
+          <b>16</b><span>Championship Tables</span>
+        </div>
+        <div class="stat-item reveal reveal-delay-1">
+          <b>2,300+</b><span>Member Rack Passes</span>
+        </div>
+        <div class="stat-item reveal reveal-delay-2">
+          <b>120</b><span>Tournaments / Year</span>
+        </div>
+        <div class="stat-item reveal reveal-delay-3">
+          <b>40+</b><span>Craft Cocktails</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======= Tables ======= -->
+    <section class="section section-alt" id="tables">
+      <div class="container">
+        <div class="section-head center">
+          <span class="eyebrow">The Felt</span>
+          <h2 class="section-title">Find your table</h2>
+          <p class="section-sub">
+            From crisp 9-foot tournament diamonds to cozy bar boxes — every
+            table is climate-controlled, leveled and re-clothed to tournament
+            spec.
+          </p>
+        </div>
+        <div class="tables-grid">
+          <article class="table-card reveal">
+            <div class="thumb">
+              <span class="tag">TOURNAMENT GRADE</span
+              ><img
+                class="thumb-img"
+                src="img/table-diamond.svg"
+                alt="Diamond Pro-Am tournament table"
+              />
+            </div>
+            <div class="body">
+              <h3>Diamond Pro-Am — 9&nbsp;ft</h3>
+              <p>
+                7'×9' tournament mainstays with Simonis 860 cloth. The go-to for
+                league night and serious matches.
+              </p>
+              <div class="meta">
+                <span class="rate">$18 / hr</span
+                ><a href="#contact" class="book">Book →</a>
+              </div>
+            </div>
+          </article>
+          <article class="table-card reveal reveal-delay-1">
+            <div class="thumb">
+              <span class="tag">CLASSIC</span
+              ><img
+                class="thumb-img"
+                src="img/table-brunswick.svg"
+                alt="Brunswick Gold Crown classic table"
+              />
+            </div>
+            <div class="body">
+              <h3>Brunswick Gold Crown — 8&nbsp;ft</h3>
+              <p>
+                American classics with deep pockets and that iconic royal blue
+                finish. Perfect for casual games and friends.
+              </p>
+              <div class="meta">
+                <span class="rate">$14 / hr</span
+                ><a href="#contact" class="book">Book →</a>
+              </div>
+            </div>
+          </article>
+          <article class="table-card reveal reveal-delay-2">
+            <div class="thumb">
+              <span class="tag">THE VIBE</span
+              ><img
+                class="thumb-img"
+                src="img/table-bar.svg"
+                alt="Bar Box table in the neon corner"
+              />
+            </div>
+            <div class="body">
+              <h3>Bar Box — 7&nbsp;ft</h3>
+              <p>
+                Fast, tight, loud. The corner of the room where the laughs and
+                the friendly trash talk never stop.
+              </p>
+              <div class="meta">
+                <span class="rate">$10 / hr</span
+                ><a href="#contact" class="book">Book →</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= Amenities ======= -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head center">
+          <span class="eyebrow">Amenities</span>
+          <h2 class="section-title">More than a pool hall</h2>
+          <p class="section-sub">
+            Everything you need for a great night in — on and off the felt.
+          </p>
+        </div>
+        <div class="amenities-grid">
+          <div class="amenity reveal">
+            <div class="icon">
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M6 2v3m12-3v3M6 19v3m12-3v3M2 8h4m12 0h4M2 16h4m12 0h4M2 12h20"
+                />
+                <rect x="6" y="5" width="12" height="14" rx="2" />
+              </svg>
+            </div>
+            <h3>Full Bar</h3>
+            <p>
+              40+ craft cocktails, 12 rotating taps, and a whiskey wall with
+              100+ labels.
+            </p>
+          </div>
+          <div class="amenity reveal reveal-delay-1">
+            <div class="icon">
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M3 11h18M3 11a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-6Z"
+                />
+                <path d="M7 9V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v4M7 16v3h10v-3" />
+              </svg>
+            </div>
+            <h3>Late-Night Kitchen</h3>
+            <p>
+              Wings, smash burgers and loaded nachos served until 1 AM every
+              night.
+            </p>
+          </div>
+          <div class="amenity reveal reveal-delay-2">
+            <div class="icon">
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="12" cy="8" r="4" />
+                <path d="M4 21a8 8 0 0 1 16 0" />
+              </svg>
+            </div>
+            <h3>Certified Coaches</h3>
+            <p>
+              One-on-one and small-group lessons for everyone from first-timers
+              to league players.
+            </p>
+          </div>
+          <div class="amenity reveal reveal-delay-3">
+            <div class="icon">
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect x="3" y="4" width="18" height="12" rx="2" />
+                <path d="M8 20h8m-4-4v4" />
+              </svg>
+            </div>
+            <h3>Streaming &amp; Big Games</h3>
+            <p>
+              Six 85" screens. Football Sundays, UFC nights, and every big
+              tournament live.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= Events ======= -->
+    <section class="section section-alt" id="events">
+      <div class="container">
+        <div class="section-head center">
+          <span class="eyebrow">Events &amp; Leagues</span>
+          <h2 class="section-title">What's on the calendar</h2>
+          <p class="section-sub">
+            Weekly tournaments, league nights and the events that make this
+            place feel like home.
+          </p>
+        </div>
+        <div class="events-wrap">
+          <article class="event-card reveal">
+            <div class="date"><b>18</b><span>Jun</span></div>
+            <div class="info">
+              <h3>Wednesday 8-Ball Shootout</h3>
+              <p>
+                Race to 3, double elimination, $200 pot bonus. Doors open 6 PM,
+                rack 'em at 7.
+              </p>
+              <span class="chip">$20 Entry</span>
+            </div>
+          </article>
+          <article class="event-card reveal reveal-delay-1">
+            <div class="date"><b>21</b><span>Jun</span></div>
+            <div class="info">
+              <h3>Beginner Basics Clinic</h3>
+              <p>
+                Two hours with a certified instructor: stance, stroke and
+                pocketing fundamentals. Cues provided.
+              </p>
+              <span class="chip">Free for Members</span>
+            </div>
+          </article>
+          <article class="event-card reveal reveal-delay-2">
+            <div class="date"><b>26</b><span>Jun</span></div>
+            <div class="info">
+              <h3>Team League Night</h3>
+              <p>
+                Wednesday APA-style league play across 12 tables. New players
+                placed on a team every month.
+              </p>
+              <span class="chip">Sign-ups Open</span>
+            </div>
+          </article>
+          <article class="event-card reveal reveal-delay-3">
+            <div class="date"><b>28</b><span>Jun</span></div>
+            <div class="info">
+              <h3>Saturday Night Scotch Doubles</h3>
+              <p>
+                Pairs, doubles, drinks. $500 prize pot and the loudest rack of
+                the week. Bring a partner.
+              </p>
+              <span class="chip">$30 / Pair</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= Membership ======= -->
+    <section class="section" id="membership">
+      <div class="container">
+        <div class="section-head center">
+          <span class="eyebrow">Membership</span>
+          <h2 class="section-title">Choose your rack</h2>
+          <p class="section-sub">
+            Simple monthly plans. No long contracts — cancel anytime with 30
+            days' notice.
+          </p>
+        </div>
+        <div class="pricing-grid">
+          <article class="plan reveal">
+            <span class="plan-name">Casual</span>
+            <div class="price">$29<small>/mo</small></div>
+            <p class="plan-desc">For weekend players and date nights.</p>
+            <ul>
+              <li>20% off hourly table rates</li>
+              <li>Free house cue &amp; chalk</li>
+              <li>Member pricing at the bar</li>
+              <li>Access to member-only hours</li>
+            </ul>
+            <a href="#contact" class="btn btn-outline">Get Started</a>
+          </article>
+          <article class="plan featured reveal reveal-delay-1">
+            <span class="plan-name">Rack Pass</span>
+            <div class="price">$59<small>/mo</small></div>
+            <p class="plan-desc">For regulars who live at the table.</p>
+            <ul>
+              <li>5 free hours of table time / week</li>
+              <li>Free entry to all weekly tournaments</li>
+              <li>30% off hourly rates after hours used</li>
+              <li>Guest pass (2x / month)</li>
+              <li>Priority table booking</li>
+            </ul>
+            <a href="#contact" class="btn btn-primary">Most Popular →</a>
+          </article>
+          <article class="plan reveal reveal-delay-2">
+            <span class="plan-name">Hall of Fame</span>
+            <div class="price">$99<small>/mo</small></div>
+            <p class="plan-desc">For the ones who never put the cue down.</p>
+            <ul>
+              <li>Unlimited table time, any table</li>
+              <li>Dedicated locker for your cue</li>
+              <li>Free entry to every tournament &amp; clinic</li>
+              <li>$100 bar credit each month</li>
+              <li>Access to the private back room</li>
+            </ul>
+            <a href="#contact" class="btn btn-outline">Go All In</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= Gallery ======= -->
+    <section class="section section-alt" id="gallery">
+      <div class="container">
+        <div class="section-head center">
+          <span class="eyebrow">Gallery</span>
+          <h2 class="section-title">Inside the club</h2>
+          <p class="section-sub">
+            Low light, loud felt and the nights in between.
+          </p>
+        </div>
+        <div class="gallery">
+          <div class="g-item reveal">
+            <img src="img/gallery-floor.svg" alt="The main playing floor with hanging lamps" />
+            <span class="g-label">Main Playing Floor</span>
+          </div>
+          <div class="g-item reveal reveal-delay-1">
+            <img src="img/gallery-league.svg" alt="A racked triangle of balls ready for league night" />
+            <span class="g-label">League Night</span>
+          </div>
+          <div class="g-item reveal reveal-delay-2">
+            <img src="img/gallery-whiskey.svg" alt="The whiskey wall, bottles backlit in gold" />
+            <span class="g-label">The Whiskey Wall</span>
+          </div>
+          <div class="g-item reveal reveal-delay-3">
+            <img src="img/gallery-bar.svg" alt="The bar counter with neon accents" />
+            <span class="g-label">The Bar</span>
+          </div>
+          <div class="g-item reveal reveal-delay-1">
+            <img src="img/gallery-private.svg" alt="The private room with leather armchair" />
+            <span class="g-label">Private Room</span>
+          </div>
+          <div class="g-item reveal reveal-delay-2">
+            <img src="img/gallery-doubles.svg" alt="Two crossed cues over the felt on doubles night" />
+            <span class="g-label">Saturday Night Doubles</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= Testimonials ======= -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head center">
+          <span class="eyebrow">Reviews</span>
+          <h2 class="section-title">Rated 4.9 by 2,300+ players</h2>
+        </div>
+        <div class="quotes-grid">
+          <figure class="quote reveal">
+            <div class="stars">★★★★★</div>
+            <p>
+              "Cleanest tables in the city, no question. The bar service while
+              you're mid-rack is the kind of detail you don't get anywhere
+              else."
+            </p>
+            <figcaption class="who">
+              <span class="avatar">MC</span>
+              <div><b>Marcus Chen</b><span>League Regular</span></div>
+            </figcaption>
+          </figure>
+          <figure class="quote reveal reveal-delay-1">
+            <div class="stars">★★★★★</div>
+            <p>
+              "Took a beginner clinic here and went from embarrassing myself to
+              winning a bar box game in two sessions. The coaches are unreal."
+            </p>
+            <figcaption class="who">
+              <span class="avatar">SD</span>
+              <div><b>Sophia Diaz</b><span>New to the Game</span></div>
+            </figcaption>
+          </figure>
+          <figure class="quote reveal reveal-delay-2">
+            <div class="stars">★★★★★</div>
+            <p>
+              "We host our whole friend group here every Friday. Great food,
+              better pours, and the Scotch Doubles night is an absolute event."
+            </p>
+            <figcaption class="who">
+              <span class="avatar">JT</span>
+              <div><b>Jordan Taylor</b><span>Hall of Fame Member</span></div>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= CTA band ======= -->
+    <section class="section" style="padding-top: 0">
+      <div class="container">
+        <div class="cta-band reveal">
+          <h2>Your table is waiting.</h2>
+          <p>
+            Book a table tonight or grab a Rack Pass and make it yours for the
+            month. Walk-ins always welcome — the felt's clean and the rack's
+            fresh.
+          </p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-gold">Book a Table</a>
+            <a href="#membership" class="btn btn-outline">Become a Member</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= Contact ======= -->
+    <section class="section section-alt" id="contact">
+      <div class="container">
+        <div class="section-head center">
+          <span class="eyebrow">Visit Us</span>
+          <h2 class="section-title">Find the club</h2>
+          <p class="section-sub">
+            We're in the heart of the district, with parking across the street
+            and a door that's always open late.
+          </p>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-info">
+            <div class="c-block reveal">
+              <div class="icon">
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+              </div>
+              <div>
+                <h3>Location</h3>
+                <p>
+                  318 Rack Street, Downtown District<br />Springfield, ST 41001
+                </p>
+              </div>
+            </div>
+            <div class="c-block reveal reveal-delay-1">
+              <div class="icon">
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.8.7a2 2 0 0 1 1.7 2Z"
+                  />
+                </svg>
+              </div>
+              <div>
+                <h3>Call or Text</h3>
+                <p>
+                  <a href="tel:+15550104221">(555) 010-4221</a><br /><a
+                    href="mailto:hello@rackandcue.club"
+                    >hello@rackandcue.club</a
+                  >
+                </p>
+              </div>
+            </div>
+            <div class="c-block reveal reveal-delay-2">
+              <div class="icon">
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M12 6v6l4 2" />
+                </svg>
+              </div>
+              <div style="flex: 1">
+                <h3>Hours</h3>
+                <div class="hours">
+                  <div class="row today">
+                    <span>Mon – Thu</span><b>3 PM – 1 AM</b>
+                  </div>
+                  <div class="row">
+                    <span>Fri – Sat</span><b>12 PM – 3 AM</b>
+                  </div>
+                  <div class="row"><span>Sunday</span><b>12 PM – 12 AM</b></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <form class="contact-form reveal reveal-delay-1" id="bookingForm">
+            <h3>Book a table</h3>
+            <p>Tell us when you're coming and we'll have the rack ready.</p>
+            <div class="form-row">
+              <div class="field">
+                <label for="name">Name</label>
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  placeholder="Alex Smith"
+                  required
+                />
+              </div>
+              <div class="field">
+                <label for="phone">Phone</label>
+                <input
+                  type="tel"
+                  id="phone"
+                  name="phone"
+                  placeholder="(555) 000-0000"
+                  required
+                />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="date">Date</label>
+                <input type="date" id="date" name="date" required />
+              </div>
+              <div class="field">
+                <label for="table">Table Type</label>
+                <select id="table" name="table">
+                  <option>Diamond Pro-Am — 9 ft</option>
+                  <option>Brunswick Gold Crown — 8 ft</option>
+                  <option>Bar Box — 7 ft</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="message">Notes</label>
+              <textarea
+                id="message"
+                name="message"
+                placeholder="Birthday party of 6, birthday beers, loud music..."
+              ></textarea>
+            </div>
+            <button
+              type="submit"
+              class="btn btn-primary"
+              style="width: 100%; justify-content: center"
+            >
+              Confirm Booking
+            </button>
+            <p class="form-note" id="formNote">
+              This is a demo form — no data is sent anywhere.
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= Footer ======= -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <a href="#home" class="brand">
+              <span class="brand-mark"></span>
+              Rack &amp; <span class="gold">Cue</span>
+            </a>
+            <p>
+              The premium billiards lounge where serious shooters and casual
+              players share one clean, loud, late-night table.
+            </p>
+            <div class="socials">
+              <a href="#" aria-label="Instagram">
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="2" y="2" width="20" height="20" rx="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <path d="M17.5 6.5h.01" />
+                </svg>
+              </a>
+              <a href="#" aria-label="Facebook">
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"
+                  />
+                </svg>
+              </a>
+              <a href="#" aria-label="X">
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 4l16 16M20 4L4 20" />
+                </svg>
+              </a>
+              <a href="#" aria-label="TikTok">
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M9 12a4 4 0 1 0 4 4V4c.5 2 2 4 4 4" />
+                </svg>
+              </a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h4>Explore</h4>
+            <ul>
+              <li><a href="#about">About</a></li>
+              <li><a href="#tables">Tables</a></li>
+              <li><a href="#events">Events &amp; Leagues</a></li>
+              <li><a href="#membership">Membership</a></li>
+              <li><a href="#gallery">Gallery</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Contact</h4>
+            <ul>
+              <li><a href="#contact">Book a Table</a></li>
+              <li><a href="tel:+15550104221">(555) 010-4221</a></li>
+              <li><a href="mailto:hello@rackandcue.club">Email Us</a></li>
+              <li><a href="#contact">Find Us</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Hours</h4>
+            <ul>
+              <li><a href="#contact">Mon – Thu · 3 PM – 1 AM</a></li>
+              <li><a href="#contact">Fri – Sat · 12 PM – 3 AM</a></li>
+              <li><a href="#contact">Sunday · 12 PM – 12 AM</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 Rack &amp; Cue Club. All rights reserved.</span>
+          <span><a href="#">Privacy</a> · <a href="#">Terms</a></span>
+        </div>
+      </div>
+    </footer>
+
+    <button class="to-top" id="toTop" aria-label="Back to top">↑</button>
+
+    <script>
+      // Mobile menu
+      const hamburger = document.getElementById("hamburger");
+      const mobileMenu = document.getElementById("mobileMenu");
+      hamburger.addEventListener("click", () => {
+        hamburger.classList.toggle("open");
+        mobileMenu.classList.toggle("open");
+        hamburger.setAttribute(
+          "aria-expanded",
+          hamburger.classList.contains("open"),
+        );
+        document.body.style.overflow = hamburger.classList.contains("open")
+          ? "hidden"
+          : "";
+      });
+      mobileMenu.querySelectorAll("a").forEach((a) =>
+        a.addEventListener("click", () => {
+          hamburger.classList.remove("open");
+          mobileMenu.classList.remove("open");
+          document.body.style.overflow = "";
+        }),
+      );
+
+      // Navbar scroll state
+      const nav = document.getElementById("nav");
+      const toTop = document.getElementById("toTop");
+      const onScroll = () => {
+        nav.classList.toggle("scrolled", window.scrollY > 40);
+        toTop.classList.toggle("show", window.scrollY > 600);
+      };
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+
+      // Back to top
+      toTop.addEventListener("click", () =>
+        window.scrollTo({ top: 0, behavior: "smooth" }),
+      );
+
+      // Active nav link highlight
+      const sections = document.querySelectorAll("section[id]");
+      const navLinks = document.querySelectorAll(".nav-links a");
+      const scrollSpy = () => {
+        const pos = window.scrollY + 120;
+        let current = "home";
+        sections.forEach((s) => {
+          if (pos >= s.offsetTop) current = s.id;
+        });
+        navLinks.forEach((l) =>
+          l.classList.toggle(
+            "active",
+            l.getAttribute("href") === "#" + current,
+          ),
+        );
+      };
+      window.addEventListener("scroll", scrollSpy, { passive: true });
+      scrollSpy();
+
+      // Scroll reveal
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("visible");
+              observer.unobserve(e.target);
+            }
+          });
+        },
+        { threshold: 0.12 },
+      );
+      document
+        .querySelectorAll(".reveal")
+        .forEach((el) => observer.observe(el));
+
+      // Marquee duplication for seamless loop
+      const track = document.querySelector(".marquee-track");
+      track.innerHTML += track.innerHTML;
+
+      // Demo booking form
+      const form = document.getElementById("bookingForm");
+      const note = document.getElementById("formNote");
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("name").value.trim() || "player";
+        note.textContent = `Thanks ${name}! This is a demo — in production this would confirm your booking.`;
+        note.style.color = "var(--felt)";
+        form.reset();
+      });
+    </script>
+  </body>
+</html>
